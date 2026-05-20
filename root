@@ -1,14 +1,349 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F5F0E8;
+      --surface: #FDFAF5;
+      --ink: #1A1714;
+      --ink2: #5C5750;
+      --accent: #C8502A;
+      --accent2: #E8793D;
+      --border: #DDD8CE;
+      --radius: 4px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 760px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 4px 40px rgba(26,23,20,0.08);
+    }
+
+    /* Left panel */
+    .left {
+      background: var(--ink);
+      color: #F5F0E8;
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+      opacity: 0.9;
+    }
+
+    .left-middle { margin: 3rem 0; }
+
+    .left h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.4rem;
+      line-height: 1.15;
+      font-weight: 400;
+      margin-bottom: 1.2rem;
+    }
+
+    .left h1 em {
+      font-style: italic;
+      color: var(--accent2);
+    }
+
+    .left p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      opacity: 0.65;
+      font-weight: 300;
+    }
+
+    .info-list { list-style: none; margin-top: 2.5rem; }
+    .info-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      opacity: 0.55;
+      margin-bottom: 0.9rem;
+      font-weight: 300;
+    }
+    .info-list li span.dot {
+      width: 6px; height: 6px;
+      background: var(--accent2);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .left-footer {
+      font-size: 0.75rem;
+      opacity: 0.3;
+      font-weight: 300;
+    }
+
+    /* Right panel — form */
+    .right { padding: 3rem 2.5rem; }
+
+    .right h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+      margin-bottom: 0.35rem;
+      color: var(--ink);
+    }
+
+    .right .subtitle {
+      font-size: 0.82rem;
+      color: var(--ink2);
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .field { margin-bottom: 1.4rem; }
+
+    label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink2);
+      margin-bottom: 0.45rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.7rem 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(200,80,42,0.1);
+    }
+
+    textarea { resize: vertical; min-height: 110px; line-height: 1.6; }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235C5750' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.9rem center;
+      padding-right: 2.2rem;
+    }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .btn {
+      width: 100%;
+      padding: 0.85rem 1.5rem;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: 0.5rem;
+    }
+
+    .btn:hover { background: #B04420; }
+    .btn:active { transform: scale(0.99); }
+
+    .note {
+      font-size: 0.75rem;
+      color: var(--ink2);
+      opacity: 0.6;
+      text-align: center;
+      margin-top: 1rem;
+      font-weight: 300;
+    }
+
+    /* Success state */
+    .success {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .success-icon {
+      width: 52px; height: 52px;
+      background: #EDFAF0;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .success-icon svg { width: 24px; height: 24px; }
+
+    .success h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+    }
+
+    .success p { font-size: 0.85rem; color: var(--ink2); font-weight: 300; }
+
+    @media (max-width: 600px) {
+      .wrapper { grid-template-columns: 1fr; }
+      .left { padding: 2rem 1.5rem; }
+      .left h1 { font-size: 1.9rem; }
+      .right { padding: 2rem 1.5rem; }
+      .two-col { grid-template-columns: 1fr; }
+      .left-footer { display: none; }
+    }
+  </style>
+</head>
 <body>
 
-  <form name="contact" method="POST" data-netlify="true">
-    <input type="hidden" name="form-name" value="contact" />
-    <input type="text" name="name" placeholder="Your name" /><br/>
-    <input type="email" name="email" placeholder="Your email" /><br/>
-    <textarea name="message" placeholder="Your message"></textarea><br/>
-    <button type="submit">Send</button>
-  </form>
+<!-- Hidden form for Netlify's build bot (required for JS frameworks) -->
+<form name="contact" netlify netlify-honeypot="bot-field" hidden>
+  <input type="text" name="name" />
+  <input type="email" name="email" />
+  <input type="text" name="subject" />
+  <select name="topic"><option>General</option></select>
+  <textarea name="message"></textarea>
+</form>
+
+<div class="wrapper">
+
+  <!-- Left info panel -->
+  <div class="left">
+    <div class="brand">✦ Studio</div>
+
+    <div class="left-middle">
+      <h1>Let's start a <em>conversation</em></h1>
+      <p>We read every message and respond within 24 hours. Whether it's a project idea or a quick question — we're here.</p>
+
+      <ul class="info-list">
+        <li><span class="dot"></span> hello@yourstudio.com</li>
+        <li><span class="dot"></span> Mon – Fri, 9am – 6pm IST</li>
+        <li><span class="dot"></span> Submissions stored via Netlify Forms</li>
+      </ul>
+    </div>
+
+    <div class="left-footer">© 2026 Your Studio. All rights reserved.</div>
+  </div>
+
+  <!-- Right form panel -->
+  <div class="right">
+    <div id="form-section">
+      <h2>Send a message</h2>
+      <p class="subtitle">All fields marked are required</p>
+
+      <form id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact" />
+        <p hidden><input name="bot-field" /></p>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="name">Name *</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" placeholder="you@email.com" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="topic">Topic</label>
+          <select id="topic" name="topic">
+            <option value="general">General inquiry</option>
+            <option value="project">New project</option>
+            <option value="support">Support</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Message *</label>
+          <textarea id="message" name="message" placeholder="Tell us what's on your mind…" required></textarea>
+        </div>
+
+        <button type="submit" class="btn">Send message →</button>
+        <p class="note">Your data is only used to respond to your inquiry.</p>
+      </form>
+    </div>
+
+    <!-- Success message (shown after submit) -->
+    <div class="success" id="success-msg">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2D8B4E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <h3>Message sent!</h3>
+      <p>Thank you — we'll be in touch within 24 hours.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const form = document.getElementById('contact-form');
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = form.querySelector('.btn');
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+
+    try {
+      await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString()
+      });
+      document.getElementById('form-section').style.display = 'none';
+      const success = document.getElementById('success-msg');
+      success.style.display = 'flex';
+    } catch {
+      btn.textContent = 'Send message →';
+      btn.disabled = false;
+      alert('Something went wrong. Please try again.');
+    }
+  });
+</script>
 
 </body>
 </html>
